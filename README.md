@@ -122,4 +122,4 @@ npm run preview   # serve dist/ on http://localhost:4173
 
 ## License
 
-Not set yet. The base code belongs to FerrelHD; a license will be added once agreed.
+License: not set (base code by FerrelHD, used with permission).
