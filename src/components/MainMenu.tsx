@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { menu, profile, ui, type ScreenId } from '@/data/content'
 import { sfx } from '@/lib/sfx'
+import { canAutoFocus } from '@/lib/motion'
 import { Hero } from './Hero'
 import { Hints, SoundToggle } from './Hud'
 
@@ -26,7 +27,7 @@ export function MainMenu({ selected, onSelect, onConfirm, autoFocus }: Props) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
 
   useEffect(() => {
-    if (autoFocus) buttons.current[selected]?.focus({ preventScroll: true })
+    if (autoFocus && canAutoFocus()) buttons.current[selected]?.focus({ preventScroll: true })
     // only on mount / when autoFocus flips on
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoFocus])

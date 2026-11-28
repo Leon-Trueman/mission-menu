@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ui } from '@/data/content'
+import { canAutoFocus } from '@/lib/motion'
 import { Hints, SoundToggle } from './Hud'
 
 interface Props {
@@ -17,7 +18,7 @@ export function ScreenFrame({ index, title, operator, onBack, children, hints = 
 
   // Move focus to the screen title after the transition, so keyboard and screen reader users land here.
   useEffect(() => {
-    heading.current?.focus({ preventScroll: true })
+    if (canAutoFocus()) heading.current?.focus({ preventScroll: true })
   }, [])
 
   return (
